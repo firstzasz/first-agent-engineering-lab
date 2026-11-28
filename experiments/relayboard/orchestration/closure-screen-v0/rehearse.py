@@ -18,9 +18,14 @@ def snapshot(work: Path) -> dict:
     return {str(p.relative_to(work)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted(work.rglob("*")) if p.is_file()}
 
-def evaluate(worker: Path, scenario: str, repo_design: Path, target: Path) -> dict:
+def evaluate(worker: Path, scenario: str, repo_design: Path, target: Path, *, inspect_copy=None) -> dict:
     shutil.copytree(worker, target)
-    shutil.copyfile(repo_design / "harness/evaluate_transfer.py", target / "_trusted_eval.py")
+    if inspect_copy is not None:
+        inspect_copy(target)
+    evaluator_source = repo_design / "harness/evaluate_transfer.py"
+    shutil.copyfile(evaluator_source, target / "_trusted_eval.py")
+    if (target / "_trusted_eval.py").read_bytes() != evaluator_source.read_bytes():
+        raise RuntimeError("Evaluator source copy mismatch")
     public = run(target, [PYTHON, "-m", "unittest", "discover", "-s", "tests", "-v"])
     evaluated = run(target, [PYTHON, "_trusted_eval.py", "--scenario", scenario + "-v0",
                              "--workspace", "/packet"])

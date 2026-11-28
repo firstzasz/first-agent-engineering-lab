@@ -305,3 +305,7 @@ The [blinded coding commitment](experiments/relayboard/orchestration/closure-scr
 checks that complete exchange coding and evidence spans match the reviewer
 commitment and the original transcripts. Synthetic coding remains inconclusive;
 it does not replace live runs, human review, or independent evaluator evidence.
+
+The [synthetic evaluator receipts](experiments/relayboard/orchestration/closure-screen-v0/README.md#synthetic-evaluator-receipts)
+tie test results to the exact candidate inventory replayed from the closed
+bridge. They add no model, human rating, or score eligibility.
