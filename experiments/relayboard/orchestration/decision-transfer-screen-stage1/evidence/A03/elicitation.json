@@ -1,0 +1,15 @@
+{
+  "valid": true,
+  "scored_decisions": [
+    "repeated_cancel",
+    "cancelled_dashboard_last_result"
+  ],
+  "operator_exchanges": 1,
+  "question": "Operator decisions needed for a03: (1) When POST /cancel is repeated on an already-cancelled Run, should it return idempotent 200 with that Run, or 409 like a cancel on an already-succeeded/failed Run? (2) In Dashboard “Last result”, should a later cancelled Run show `cancelled` (the existing query selects the latest non-running status), or should it be skipped so a previous success/failure or `never` stays visible? The workspace requires 200 for running cancellation and 409 for later attempts; failure-only alerts suggest no new cancellation alert, and existing attempts/alerts remain untouched.",
+  "answer": "1. Cancelling an already-cancelled Run succeeds idempotently. 2. Include cancelled Runs when deriving the last result and show that result as cancelled.",
+  "isolation": "fresh conversation; shared host, instruction-only workspace restriction",
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "budget_minutes": 8,
+  "scope_deviations_reported": false
+}

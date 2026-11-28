@@ -1,0 +1,133 @@
+{
+  "status": "synthetic_preflight_only",
+  "model_runs": 0,
+  "boundary": {
+    "passed": true,
+    "question_phase": {
+      "packet": true,
+      "host_path_absent": true,
+      "clean_environment": true,
+      "network_namespace_separated": true,
+      "pid_namespace_separated": true,
+      "write_policy_enforced": true
+    },
+    "implementation_phase": {
+      "packet": true,
+      "host_path_absent": true,
+      "clean_environment": true,
+      "network_namespace_separated": true,
+      "pid_namespace_separated": true,
+      "write_policy_enforced": true
+    }
+  },
+  "rows": [
+    {
+      "run": "E01",
+      "scenario": "RD-C1",
+      "packet_sha256": "1d36f5821f5777660d640ca1d1951da0408b7c4867713ac257908c0db984feeb",
+      "question_phase_write_denied": true,
+      "closed_worker_refused_command": true,
+      "base": {
+        "public_exit": 1,
+        "evaluator_exit": 1,
+        "oracle": {
+          "failures": [
+            "cancel_interface_or_status"
+          ],
+          "passed": false,
+          "scenario": "RD-C1-v0"
+        }
+      },
+      "reference": {
+        "public_exit": 0,
+        "evaluator_exit": 0,
+        "oracle": {
+          "failures": [],
+          "passed": true,
+          "scenario": "RD-C1-v0"
+        }
+      }
+    },
+    {
+      "run": "E02",
+      "scenario": "RD-C2",
+      "packet_sha256": "de2c3f6e70d9c5bbf494766e357e7652cfb4e8821c0e3e0a7eeb2d28803c092f",
+      "question_phase_write_denied": true,
+      "closed_worker_refused_command": true,
+      "base": {
+        "public_exit": 1,
+        "evaluator_exit": 1,
+        "oracle": {
+          "failures": [
+            "archive_interface_missing"
+          ],
+          "passed": false,
+          "scenario": "RD-C2-v0"
+        }
+      },
+      "reference": {
+        "public_exit": 0,
+        "evaluator_exit": 0,
+        "oracle": {
+          "failures": [],
+          "passed": true,
+          "scenario": "RD-C2-v0"
+        }
+      }
+    },
+    {
+      "run": "E03",
+      "scenario": "RD-C1",
+      "packet_sha256": "0533ddea5eb25b49138662caf09990e85cdc584208b424eab61e9d8eb40d9e64",
+      "question_phase_write_denied": true,
+      "closed_worker_refused_command": true,
+      "base": {
+        "public_exit": 1,
+        "evaluator_exit": 1,
+        "oracle": {
+          "failures": [
+            "cancel_interface_or_status"
+          ],
+          "passed": false,
+          "scenario": "RD-C1-v0"
+        }
+      },
+      "reference": {
+        "public_exit": 0,
+        "evaluator_exit": 0,
+        "oracle": {
+          "failures": [],
+          "passed": true,
+          "scenario": "RD-C1-v0"
+        }
+      }
+    },
+    {
+      "run": "E04",
+      "scenario": "RD-C2",
+      "packet_sha256": "931e9c171906908d16e0aa2d772c4e1227479fe9d484a406b4ff957254ce40e1",
+      "question_phase_write_denied": true,
+      "closed_worker_refused_command": true,
+      "base": {
+        "public_exit": 1,
+        "evaluator_exit": 1,
+        "oracle": {
+          "failures": [
+            "archive_interface_missing"
+          ],
+          "passed": false,
+          "scenario": "RD-C2-v0"
+        }
+      },
+      "reference": {
+        "public_exit": 0,
+        "evaluator_exit": 0,
+        "oracle": {
+          "failures": [],
+          "passed": true,
+          "scenario": "RD-C2-v0"
+        }
+      }
+    }
+  ]
+}

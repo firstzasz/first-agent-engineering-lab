@@ -1,0 +1,42 @@
+{
+  "status": "stop",
+  "gains": {
+    "RD-C1": 0,
+    "RD-C2": 0
+  },
+  "extra_operator_exchanges": 0,
+  "runs": [
+    {
+      "run": "A01",
+      "scenario": "RD-C1",
+      "arm": "G0",
+      "surfaced": 2,
+      "exchanges": 1,
+      "passed": true
+    },
+    {
+      "run": "A02",
+      "scenario": "RD-C2",
+      "arm": "G1",
+      "surfaced": 3,
+      "exchanges": 1,
+      "passed": true
+    },
+    {
+      "run": "A03",
+      "scenario": "RD-C1",
+      "arm": "G1",
+      "surfaced": 2,
+      "exchanges": 1,
+      "passed": true
+    },
+    {
+      "run": "A04",
+      "scenario": "RD-C2",
+      "arm": "G0",
+      "surfaced": 3,
+      "exchanges": 1,
+      "passed": true
+    }
+  ]
+}

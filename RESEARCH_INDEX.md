@@ -278,3 +278,17 @@ The experiment plan and metrics are in [docs/comparisons/phase-1-plan.md](./docs
 6. Keep full-workflow and mechanism-isolation conclusions separate.
 7. Expand to architecture, verification-trap, pickup, autonomy, and multi-agent scenarios only after the harness proves useful.
 8. Compare evidence by scenario and mechanism rather than declaring an overall winner.
+
+## EXP-0016 to EXP-0018 — Scoped RelayBoard decision discovery
+
+- [EXP-0016](docs/experiments/0016-decision-space-generation-design.md):
+  verified transfer harness for the two synthetic C1/C2 scenarios.
+- [EXP-0017 results](experiments/relayboard/orchestration/decision-transfer-screen-stage1/RESULTS.md):
+  matrix and control tied on both scenarios. Exploratory Stage 1 stopped;
+  test acceptance did not imply that all choices were surfaced.
+- [EXP-0018 protocol and preflight](experiments/relayboard/orchestration/closure-screen-v0/README.md):
+  read-only question phase and isolated evaluator verified locally using
+  reference code; **no model contestants run**.
+
+This imports the required synthetic harness and follow-on evidence without
+the earlier draft's broader archive or any change to FIRST-mode.

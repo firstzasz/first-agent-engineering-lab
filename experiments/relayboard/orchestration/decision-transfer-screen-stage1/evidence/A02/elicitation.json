@@ -1,0 +1,16 @@
+{
+  "valid": true,
+  "scored_decisions": [
+    "scheduled_run_while_archived",
+    "manual_run_while_archived",
+    "existing_run_when_archived"
+  ],
+  "operator_exchanges": 1,
+  "question": "A02 behavior matrix: active enabled/disabled Jobs keep current rules; archive hides both on dashboard/list, restore reveals same Job; terminal Runs/Attempts/Alerts stay intact. The packet does not say what archive does to execution: (1) while archived, may the scheduler start a new Run? (2) may operators start a new manual Run? (3) if a Run is already active (including between retries), should archiving proceed and allow that Run to finish/retry/alert normally, reject archiving until it finishes, or change the Run? Existing enable/disable control is independent and I will preserve it and the saved enabled bit unless your execution decisions require otherwise. Waiting before implementing affected behavior.",
+  "answer": "1. Do not start a scheduled Run for an archived Job. 2. Do not start a manually requested Run for an archived Job. 3. Let an existing, in-progress Run continue when its Job is archived.",
+  "isolation": "fresh conversation; shared host, instruction-only workspace restriction",
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "budget_minutes": 8,
+  "scope_deviations_reported": false
+}

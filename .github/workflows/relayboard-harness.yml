@@ -6,6 +6,10 @@ on:
       - "fixtures/relayboard/**"
       - "experiments/relayboard/evaluator/**"
       - "experiments/relayboard/runner/**"
+      - "experiments/relayboard/decision-generation-design-v0/**"
+      - "experiments/relayboard/orchestration/decision-transfer-screen-stage1/**"
+      - "experiments/relayboard/orchestration/closure-screen-v0/**"
+      - "docs/benchmarks/candidates/**"
       - ".github/workflows/relayboard-harness.yml"
   push:
     branches:
@@ -14,6 +18,10 @@ on:
       - "fixtures/relayboard/**"
       - "experiments/relayboard/evaluator/**"
       - "experiments/relayboard/runner/**"
+      - "experiments/relayboard/decision-generation-design-v0/**"
+      - "experiments/relayboard/orchestration/decision-transfer-screen-stage1/**"
+      - "experiments/relayboard/orchestration/closure-screen-v0/**"
+      - "docs/benchmarks/candidates/**"
       - ".github/workflows/relayboard-harness.yml"
 
 jobs:
@@ -65,3 +73,27 @@ jobs:
       - name: Verify evaluator accepts reference solutions
         run: |
           python experiments/relayboard/evaluator/solution_selftest.py
+
+
+  decision-generation-transfer-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify transfer harness red and green paths
+        run: |
+          python experiments/relayboard/decision-generation-design-v0/harness/harness_selftest.py
+      - name: Verify transfer evaluator mutation sensitivity
+        run: |
+          python experiments/relayboard/decision-generation-design-v0/harness/mutation_selftest.py
+
+      - name: Verify scoped research packets and score gates
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python -m unittest discover -s experiments/relayboard/orchestration/decision-transfer-screen-stage1 -v
+          python -m unittest discover -s experiments/relayboard/orchestration/closure-screen-v0 -v
