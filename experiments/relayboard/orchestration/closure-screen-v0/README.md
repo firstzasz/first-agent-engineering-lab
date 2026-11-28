@@ -103,3 +103,27 @@ initialize a session in the available host. Stable model transport and a
 blind transcript reviewer remain launch gates. Do not interpret the
 simulator results as elicitation outcomes or as a hard multi-tenant
 security assurance.
+
+## Framed model boundary and blinded handoff
+
+A transport passes length-limited UTF-8 JSON bytes to
+`Controller.exchange` with `protocol: "first-closure-v1"`, a monotone
+`seq` starting at 1, and one `request`. The coordinator, not the
+transport, calls `respond`, `approve` and `abort`. The exact latest frame
+may be replayed without repeating its side effect; a changed or out-of-order
+frame invalidates the run. A contestant's `finish` only closes access for
+separate evaluation; it is not a passing result. The operator still selects
+answers from the existing frozen sheet.
+
+`python rehearse_bridge.py --framed` exercises the same four packets through
+the framed controller with a fixed simulator. The
+[sample record](evidence/controller-preflight.json) includes a transcript tail
+and reviewer export count for each packet. Test durations remain part of
+the evidence, so tail hashes may vary across repetitions; verification
+outcomes must match. The reviewer export contains only accepted pre-approval
+question text under an opaque coordinator-supplied label. The coordinator
+must quarantine any self-disclosing question, arrange an independent reviewer,
+and keep the label mapping private until coding is frozen.
+The hash chain detects changes against a separately retained trusted tail;
+it is **not** an authenticated signature or proof of who generated the transcript.
+No external model traffic or contestant evaluation occurred in this rehearsal.
