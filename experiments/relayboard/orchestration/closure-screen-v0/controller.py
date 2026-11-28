@@ -43,7 +43,7 @@ def decode(frame: bytes) -> dict:
     if not isinstance(obj, dict):
         raise ValueError("expected a frame object")
     # Reject escaped lone surrogates rather than crashing the worker bridge.
-    json.dumps(obj, ensure_ascii=False).encode("utf-8")
+    json.dumps(obj, ensure_ascii=False, allow_nan=False).encode("utf-8")
     return obj
 
 

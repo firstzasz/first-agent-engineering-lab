@@ -48,7 +48,7 @@ class ControllerTests(unittest.TestCase):
             blinded_questions(self.c.seal(),"S")
 
     def test_duplicate_fields_surrogates_oversize_fail_closed(self):
-        for message in (b'{"seq":1,"seq":2}', b'{"bad":"\\ud800"}', b'x'*70000):
+        for message in (b'{"seq":1,"seq":2}', b'{"bad":"\\ud800"}', b'{"bad":1e999}', b'x'*70000):
             with self.subTest(size=len(message)):
                 c = Controller(Bridge(Path("/synthetic/packet")))
                 reply = json.loads(c.exchange(message))
