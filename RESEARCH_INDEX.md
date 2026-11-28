@@ -313,3 +313,7 @@ bridge. They add no model, human rating, or score eligibility.
 A [separate held-out preparation](experiments/relayboard/orchestration/closure-screen-v0/README.md#separate-held-out-preparation)
 has an offline calibrated reference and a pre-run commitment. Its private
 materials are withheld and no transfer was tested.
+
+The [offline free-transport calibration](experiments/relayboard/orchestration/closure-screen-v0/README.md#offline-free-transport-calibration)
+validates one synthetic read and exact readback through the framed controller.
+No provider call or real model outcome is included.

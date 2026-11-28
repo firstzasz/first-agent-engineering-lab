@@ -205,3 +205,26 @@ reviewer's coding locked before unblinding. The evaluator must observe
 candidate behavior from outside its interpreter before treating output
 as authoritative for untrusted submissions. If held-out contents reach a
 candidate early, retire that task; don't silently relabel it as unseen.
+
+## Offline free-transport calibration
+
+`python transport_smoke.py` sends two scripted response envelopes through a
+read-only, single-call validation path for a throwaway task file. It exercises
+the actual framed controller and bounded worker locally. An unexpected model,
+extra call, wrong function/path, malformed arguments, or wrong readback cannot
+turn into a second controller action. The controller closes after one attempt.
+See the [offline evidence](evidence/transport-offline-smoke.json). No HTTP
+client, provider workflow, key handling, usage, or model execution is included.
+The exact envelope is a test hypothesis, not verified provider compatibility.
+
+Before any real smoke, follow [the lab's free-only rule](https://github.com/firstzasz/first-agent-engineering-lab/issues/40):
+use only authorized NVIDIA NIM or a pinned OpenRouter free model, check that
+the respective account is eligible and has live free quota, and disable paid
+and alternate-model fallbacks. Use a trusted manually dispatched workflow
+from reviewed code rather than running secret-bearing candidate/PR jobs.
+Cap the smoke at two requests with no retries and only throwaway inputs.
+Report actual model/provider and usage, without raw secrets or private
+test content. Stop if quota, provider, validation or containment is not
+confirmed. This may verify transport only, not contested scores; the
+out-of-process evaluator integrity and independent blinded review checks
+remain gates for experimental evidence.
