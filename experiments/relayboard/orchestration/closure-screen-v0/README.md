@@ -82,3 +82,24 @@ phase gate, blocked pre-approval writes, closed worker, and the separate
 read-only evaluator for all four packets using unchanged reference code,
 not an agent. See [preflight evidence](evidence/preflight.json). Model/tool
 integration and a blind review of real transcripts are still outstanding.
+
+## Bounded bridge follow-up
+
+`bridge.py` is the contestant-facing protocol: list/read fixture files, ask
+a question or signal readiness, then replace existing implementation files
+and run the fixed public test command after coordinator approval. It does
+not offer a shell, write access to tests, operator answers, or approval as
+a contestant operation. It limits request count, file sizes, worker output
+and wall time. The isolated worker separates the fixture from operator
+state; evaluation is invoked separately after the bridge closes.
+
+`python rehearse_bridge.py` reproduces
+[the bridge evidence](evidence/bridge-preflight.json). A fixed simulator
+exercised all four packet paths, including a refused outside path,
+answer-before-approval ordering, red baseline, green reference code and an
+independent evaluator. No contestant model took part. The local model
+transport was probed with a benign one-token-style check, but could not
+initialize a session in the available host. Stable model transport and a
+blind transcript reviewer remain launch gates. Do not interpret the
+simulator results as elicitation outcomes or as a hard multi-tenant
+security assurance.
