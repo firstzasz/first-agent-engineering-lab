@@ -157,3 +157,22 @@ synthetic transcripts in `test_review.py` deliberately remain inconclusive
 under the original gate and contain no real model run or independent rating.
 Matching tails across run slots are quarantined because the v1 transcript
 cannot distinguish a replay from two byte-identical genuine runs.
+
+## Synthetic evaluator receipts
+
+Run `python rehearse_bridge.py --receipts` to reproduce the
+[receipt sample](evidence/evaluation-receipts.json). With the bridge closed,
+the coordinator replays successful source writes from the sealed controller
+journal, starting from the checked packet archive. The expected file hashes
+must match the closed candidate and the evaluator's separate copy before
+tests run. The receipt links that inventory, transcript tail, packet archive,
+evaluator source and consistent public/evaluator status. The receipt digest
+is useful only against an independently retained copy; elapsed time in the
+journal means receipt digests can vary on rerun.
+
+The receipts are synthetic-only and never set score eligibility. This catches
+accidental evidence mix-ups, not forged or collusive evidence. The legacy
+evaluator imports candidate code in the test process: namespace isolation
+limits host access but is not a guarantee that actively adversarial candidate
+code cannot interfere with the oracle. Do not treat these receipts as a
+security guarantee or evidence of a live model result.

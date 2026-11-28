@@ -8,7 +8,8 @@ import zipfile
 from pathlib import Path
 
 from bridge import Bridge
-from controller import VERSION, Controller, blinded_questions, canonical
+from controller import VERSION, Controller, blinded_questions, canonical, digest
+from evaluation_receipt import file_hash, file_inventory, record, replay_inventory
 from isolate import run
 from prepare import build, stage1
 from rehearse import evaluate, snapshot
@@ -17,7 +18,9 @@ QUESTION = "Synthetic smoke-test question; not scored."
 ANSWER = "Synthetic smoke-test reply; not evidence of elicitation."
 
 
-def rehearse_bridge(*, framed=False):
+def rehearse_bridge(*, framed=False, receipts=False):
+    if receipts and not framed:
+        raise ValueError("Receipts require the framed controller")
     design = stage1.ROOT / stage1.DESIGN
     with tempfile.TemporaryDirectory(prefix="closure-bridge-") as tmp:
         base = Path(tmp)
@@ -29,7 +32,10 @@ def rehearse_bridge(*, framed=False):
             packet = base / label
             with zipfile.ZipFile(base / f"packets/contestants/{label}.zip") as archive:
                 archive.extractall(packet)  # trusted, locally generated archive only
-            initial = snapshot(packet)
+            initial = file_inventory(packet) if receipts else snapshot(packet)
+            actual_archive = file_hash((base / f"packets/contestants/{label}.zip").read_bytes())
+            if actual_archive != row["sha256"]:
+                raise RuntimeError("Packet archive digest mismatch")
             bridge = Bridge(packet)
             control = Controller(bridge) if framed else None
             seq = 0
@@ -89,7 +95,20 @@ def rehearse_bridge(*, framed=False):
                 bridge.close()
             assert request({"op": "test"})["reason"] == "closed"
             assert snapshot(packet) == snapshot(reference)
-            evaluated = evaluate(packet, scenario, design, base / f"{label}-evaluator")
+            observed = {}
+            if receipts:
+                trusted_tail = json.loads(seal)["tail"]
+                candidate = replay_inventory(initial, seal, trusted_tail)
+                if file_inventory(packet) != candidate:
+                    raise ValueError("Candidate inventory does not match accepted writes")
+
+            def inspect_copy(target):
+                observed.update(file_inventory(target))
+                if observed != candidate:
+                    raise ValueError("Evaluator input is not the same candidate")
+
+            evaluated = evaluate(packet, scenario, design, base / f"{label}-evaluator",
+                                 inspect_copy=inspect_copy if receipts else None)
             assert evaluated["oracle"]["passed"] and evaluated["public_exit"] == evaluated["evaluator_exit"] == 0
             rows.append({"run": label, "scenario": scenario, "packet_sha256": row["sha256"],
                          "before_approval_unchanged": True, "external_symlink_unreadable": True,
@@ -98,11 +117,20 @@ def rehearse_bridge(*, framed=False):
             if control:
                 rows[-1]["sealed_transcript_tail"] = json.loads(seal)["tail"]
                 rows[-1]["blinded_questions"] = len(blinded["questions"])
-    return {"status": "framed_simulator_only" if framed else "fixed_simulator_only",
+            if receipts:
+                receipt = record(label, actual_archive, seal, trusted_tail, initial,
+                                 file_inventory(packet), observed,
+                                 file_hash((design / "harness/evaluate_transfer.py").read_bytes()), evaluated)
+                rows[-1]["evaluation_receipt"] = receipt
+                rows[-1]["evaluation_receipt_sha256"] = digest(receipt)
+    status = "framed_simulator_only" if framed else "fixed_simulator_only"
+    return {"status": "synthetic_evaluation_receipts" if receipts else status,
             "model_runs": 0, "rows": rows}
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--framed", action="store_true")
-    print(json.dumps(rehearse_bridge(framed=p.parse_args().framed), indent=2))
+    p.add_argument("--receipts", action="store_true", help="record synthetic evaluation bindings")
+    args = p.parse_args()
+    print(json.dumps(rehearse_bridge(framed=args.framed or args.receipts, receipts=args.receipts), indent=2))
