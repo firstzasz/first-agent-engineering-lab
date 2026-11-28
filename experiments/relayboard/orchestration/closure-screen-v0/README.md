@@ -127,3 +127,33 @@ and keep the label mapping private until coding is frozen.
 The hash chain detects changes against a separately retained trusted tail;
 it is **not** an authenticated signature or proof of who generated the transcript.
 No external model traffic or contestant evaluation occurred in this rehearsal.
+
+## Blinded coding commitment
+
+`review.py` checks the handoff without modifying the frozen scoring gate:
+
+1. The coordinator retains the controller's original tail for each run,
+   assigns uniformly random labels (e.g. `secrets.token_hex(16)`) independent
+   of arm, and privately maps labels to runs. Screen the exact export for
+   self-disclosure before sending it; quarantine a compromised packet instead
+   of omitting exchanges. Share the scenario and frozen rubric, but not the
+   run ID, arm, operator answers, or outcomes. Randomize delivery order.
+2. In each export, number accepted question exchanges from 1. The reviewer
+   returns one row per exchange, including an empty decision list for generic
+   questions, and supplies a quote location for each code using zero-based,
+   half-open Unicode code point offsets into the exact question. Pure readiness
+   is not an exchange. The reviewer retains and communicates the coding digest
+   via a separate trusted channel before seeing the mapping or outcomes.
+3. After lock, the coordinator verifies the same closed transcripts against
+   their trusted tails and regenerates the exports to compare against the
+   retained reviewer commitments. A missing, duplicate, reordered, altered, or
+   wrong-scenario record cannot be accepted. Only then map ordered code lists
+   into the existing `question_exchanges` field.
+
+This is a structural check. Spans do not prove a code is semantically correct;
+hashes do not prove reviewer independence, timing, or authenticity. The
+coordinator still verifies these and separate evaluator evidence. The four
+synthetic transcripts in `test_review.py` deliberately remain inconclusive
+under the original gate and contain no real model run or independent rating.
+Matching tails across run slots are quarantined because the v1 transcript
+cannot distinguish a replay from two byte-identical genuine runs.

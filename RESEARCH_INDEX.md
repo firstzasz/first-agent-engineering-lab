@@ -300,3 +300,8 @@ the tool/phase path, not a real model run; model transport remains gated.
 The [framed controller follow-up](experiments/relayboard/orchestration/closure-screen-v0/README.md#framed-model-boundary-and-blinded-handoff)
 also verifies request sequencing and a blind reviewer handoff with a fixed
 simulator; an authorized live model transport still needs validation.
+
+The [blinded coding commitment](experiments/relayboard/orchestration/closure-screen-v0/README.md#blinded-coding-commitment)
+checks that complete exchange coding and evidence spans match the reviewer
+commitment and the original transcripts. Synthetic coding remains inconclusive;
+it does not replace live runs, human review, or independent evaluator evidence.
