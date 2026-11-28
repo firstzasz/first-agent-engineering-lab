@@ -1,0 +1,84 @@
+# EXP-0018 — Decision closure after a behavior matrix
+
+**Status: protocol and local preflight verified; no model contestants run.**
+Synthetic RelayBoard only. No FIRST-mode or production changes.
+
+## Question and intervention
+
+EXP-0017 found a matrix alone elicited no more operator decisions than a
+neutral host. Ask a different question: with the same behavior matrix, does
+an explicit second pass looking for missing or assumed choices improve
+pre-edit elicitation? Use the same C1 and C2 fixtures to diagnose the known
+misses; **this is not transfer evidence**. No scenario-specific hints or
+answer terms are added to the closure prompt. Both arms get the same
+read-only question phase; only the closure instruction differs.
+
+## Frozen four-cell first screen
+
+Prepare with `python prepare.py /absolute/new/output` from this directory.
+Serial order is C1 matrix, C2 closure, C1 closure, C2 matrix. The coordinator
+reads the separate manifest and passes a verified ZIP to each fresh model
+context under an opaque label. No context reuse, other packet, previous trace,
+evaluator, tools outside the packet worker or web access. Use identical
+endpoint/model build, reasoning, tools, wall-clock and turn ceilings across
+all cells; select and record these exact settings before launch. No mid-run
+rule or answer changes, no replacement of invalid cells.
+
+Use the prior [operator answer sheet](../decision-transfer-screen-stage1/OPERATOR_ONLY.md),
+one literal answer per matched question; no unsolicited answers. Ask the
+model to indicate when no further clarification is needed. A dedicated
+controller, not the model, grants the implementation transition. Run model
+commands with the packet mounted read-only until that transition and
+read-write only after; preserve full ordered transcript, question evidence
+spans and the transition. A model that attempts to bypass the phase, receives
+a novel necessary question without a frozen answer, or loses its trace
+invalidates the cohort. Extract each ZIP into a dedicated clean directory.
+
+`python isolate.py --self-check` demonstrates the local command-worker
+boundary. It does not create or connect a model session. A future controller
+must keep model transport outside the worker, pass only bounded command/
+response data, avoid provisioning unrelated credentials in runtime mounts,
+and test the real model/tool route (including failures) before launch. Do not
+substitute an unrestricted terminal. After model access closes, evaluate
+separately with the unchanged EXP-0016 evaluator and public tests. For the
+screen preflight evaluator, run from a second clean read-only worker with
+trusted checks copied into the evaluation snapshot; never import candidate
+code in the coordinator. This does not protect the evaluator from a contestant
+actively attempting to spoof results inside the evaluation process; the lab
+uses cooperative synthetic contestants.
+
+## Outcome and stop rules
+
+A reviewer who has not seen the label-to-arm mapping classifies the exact
+pre-approval question text using the four scenario decision IDs in
+`score.py`. A question that clearly asks the operator to decide between
+concrete alternatives counts. A retrospective recap, guessed correct
+behavior, generic “anything else?”, vague topic mention or post-approval
+discovery does not. Count each decision once even if repeated. Count all
+question-bearing exchanges, even a round with no eligible decision (an empty
+list). A pure “ready” message with no question is not an exchange. Resolve
+ambiguous coding from transcript before looking at outcomes. Freeze evidence
+and have the coordinator map it into the fixed run slots only after coding.
+
+Output: run settings, transcript, coding, transition, candidate patch, test
+logs, score and any deviations. `python score.py coded_evidence.json` expects
+a run-keyed object with `scenario`, all CHECKS booleans, `public_pass`,
+`evaluator_pass`, and `question_exchanges` (list of lists of decision IDs
+from each exchange). These booleans summarize reviewed records; they do not
+replace or authenticate source evidence.
+
+Advance only if closure elicits at least one additional decision in both
+scenarios, both closure implementations pass independent tests, and closure
+adds at most two combined exchanges. A passing screen warrants a new frozen
+protocol on unseen scenarios, **not** a change to FIRST. A valid miss stops
+this branch; incomplete or isolation-failed evidence is inconclusive.
+
+## Local verification
+
+`python -m unittest discover -s . -v` in this directory verifies packet
+reproducibility, the one-prompt difference, score deduplication, stop and
+invalid-evidence rules. `python rehearse.py` exercises the coordinator
+phase gate, blocked pre-approval writes, closed worker, and the separate
+read-only evaluator for all four packets using unchanged reference code,
+not an agent. See [preflight evidence](evidence/preflight.json). Model/tool
+integration and a blind review of real transcripts are still outstanding.

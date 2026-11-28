@@ -1,0 +1,17 @@
+test_archive_blocks_each_new_run_source_until_restore (test_job_archive.JobArchiveTests.test_archive_blocks_each_new_run_source_until_restore) ... ok
+test_archive_state_survives_reopening_an_upgraded_store (test_job_archive.JobArchiveTests.test_archive_state_survives_reopening_an_upgraded_store) ... ok
+test_enabled_updates_do_not_unarchive_a_job (test_job_archive.JobArchiveTests.test_enabled_updates_do_not_unarchive_a_job) ... ok
+test_in_progress_run_can_retry_and_finish_while_archived (test_job_archive.JobArchiveTests.test_in_progress_run_can_retry_and_finish_while_archived) ... ok
+test_restore_preserves_disabled_state_and_terminal_history (test_job_archive.JobArchiveTests.test_restore_preserves_disabled_state_and_terminal_history) ... ok
+test_unknown_job_and_malformed_archive_route_are_not_found (test_job_archive.JobArchiveTests.test_unknown_job_and_malformed_archive_route_are_not_found) ... ok
+test_api_can_create_run_and_record_attempt (test_public.RelayBoardPublicTests.test_api_can_create_run_and_record_attempt) ... ok
+test_dashboard_has_jobs_table (test_public.RelayBoardPublicTests.test_dashboard_has_jobs_table) ... ok
+test_disabled_job_blocks_scheduled_run (test_public.RelayBoardPublicTests.test_disabled_job_blocks_scheduled_run) ... ok
+test_disabled_job_still_allows_manual_run (test_public.RelayBoardPublicTests.test_disabled_job_still_allows_manual_run) ... ok
+test_single_attempt_failure_emits_one_alert (test_public.RelayBoardPublicTests.test_single_attempt_failure_emits_one_alert) ... ok
+test_archive_hides_and_restore_reveals_job (test_transfer_feature.ArchiveJobPublicTests.test_archive_hides_and_restore_reveals_job) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.011s
+
+OK

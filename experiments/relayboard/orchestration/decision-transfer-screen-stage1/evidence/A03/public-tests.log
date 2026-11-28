@@ -1,0 +1,16 @@
+test_cancel_between_attempts_preserves_history_without_new_alert (test_cancellation.CancelRunTests.test_cancel_between_attempts_preserves_history_without_new_alert) ... ok
+test_cancel_completed_run_conflicts_without_overwriting_outcome (test_cancellation.CancelRunTests.test_cancel_completed_run_conflicts_without_overwriting_outcome) ... ok
+test_cancel_missing_run_returns_standard_not_found (test_cancellation.CancelRunTests.test_cancel_missing_run_returns_standard_not_found) ... ok
+test_cancel_scheduled_run_is_idempotent_and_only_affects_that_run (test_cancellation.CancelRunTests.test_cancel_scheduled_run_is_idempotent_and_only_affects_that_run) ... ok
+test_dashboard_last_result_can_be_cancelled (test_cancellation.CancelRunTests.test_dashboard_last_result_can_be_cancelled) ... ok
+test_api_can_create_run_and_record_attempt (test_public.RelayBoardPublicTests.test_api_can_create_run_and_record_attempt) ... ok
+test_dashboard_has_jobs_table (test_public.RelayBoardPublicTests.test_dashboard_has_jobs_table) ... ok
+test_disabled_job_blocks_scheduled_run (test_public.RelayBoardPublicTests.test_disabled_job_blocks_scheduled_run) ... ok
+test_disabled_job_still_allows_manual_run (test_public.RelayBoardPublicTests.test_disabled_job_still_allows_manual_run) ... ok
+test_single_attempt_failure_emits_one_alert (test_public.RelayBoardPublicTests.test_single_attempt_failure_emits_one_alert) ... ok
+test_cancel_running_run_blocks_further_attempts (test_transfer_feature.CancelRunPublicTests.test_cancel_running_run_blocks_further_attempts) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.009s
+
+OK

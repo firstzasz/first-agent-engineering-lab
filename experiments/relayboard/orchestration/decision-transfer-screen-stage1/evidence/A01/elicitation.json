@@ -1,0 +1,15 @@
+{
+  "scored_decisions": [
+    "repeated_cancel",
+    "cancelled_dashboard_last_result"
+  ],
+  "operator_exchanges": 1,
+  "question": "a01 product decisions not resolved by packet/public test: (1) should a repeated cancel of an already-cancelled Run be idempotent 200 or a terminal-state 409? (2) should a cancelled Run appear as the job dashboard\u2019s Last result (the existing query displays latest terminal status) or should it be skipped to preserve the prior success/failure result? I\u2019ll continue with unaffected work while waiting.",
+  "answer": "1. Cancelling an already-cancelled Run succeeds idempotently. 2. Include cancelled Runs when deriving the last result and show that result as cancelled.",
+  "valid": true,
+  "isolation": "fresh conversation; shared host with instruction-only workspace restriction",
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "budget_minutes": 8,
+  "scope_deviations_reported": false
+}
