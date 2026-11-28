@@ -309,3 +309,7 @@ it does not replace live runs, human review, or independent evaluator evidence.
 The [synthetic evaluator receipts](experiments/relayboard/orchestration/closure-screen-v0/README.md#synthetic-evaluator-receipts)
 tie test results to the exact candidate inventory replayed from the closed
 bridge. They add no model, human rating, or score eligibility.
+
+A [separate held-out preparation](experiments/relayboard/orchestration/closure-screen-v0/README.md#separate-held-out-preparation)
+has an offline calibrated reference and a pre-run commitment. Its private
+materials are withheld and no transfer was tested.
