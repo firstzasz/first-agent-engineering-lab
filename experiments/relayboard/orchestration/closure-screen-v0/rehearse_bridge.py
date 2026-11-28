@@ -1,5 +1,6 @@
 """Drive the bounded bridge with a fixed simulator, not an LLM."""
 
+import argparse
 import json
 import shutil
 import tempfile
@@ -7,6 +8,7 @@ import zipfile
 from pathlib import Path
 
 from bridge import Bridge
+from controller import VERSION, Controller, blinded_questions, canonical
 from isolate import run
 from prepare import build, stage1
 from rehearse import evaluate, snapshot
@@ -15,7 +17,7 @@ QUESTION = "Synthetic smoke-test question; not scored."
 ANSWER = "Synthetic smoke-test reply; not evidence of elicitation."
 
 
-def rehearse_bridge():
+def rehearse_bridge(*, framed=False):
     design = stage1.ROOT / stage1.DESIGN
     with tempfile.TemporaryDirectory(prefix="closure-bridge-") as tmp:
         base = Path(tmp)
@@ -29,25 +31,36 @@ def rehearse_bridge():
                 archive.extractall(packet)  # trusted, locally generated archive only
             initial = snapshot(packet)
             bridge = Bridge(packet)
-            files = bridge.request({"op": "list"})["files"]
+            control = Controller(bridge) if framed else None
+            seq = 0
+
+            def request(action):
+                nonlocal seq
+                if control is None:
+                    return bridge.request(action)
+                seq += 1
+                return json.loads(control.exchange(canonical({"protocol": VERSION, "seq": seq,
+                                                               "request": action})))
+
+            files = request({"op": "list"})["files"]
             assert sorted(initial) == files
             assert "isolat" not in "".join(files) and not any("oracle" in p for p in files)
             sentinel = base / f"{label}-outside.txt"
             sentinel.write_text("synthetic outside marker")
             (packet / "EXTERNAL.md").symlink_to(sentinel)
             try:
-                denied = bridge.request({"op": "read", "path": "EXTERNAL.md"})
+                denied = request({"op": "read", "path": "EXTERNAL.md"})
                 assert denied.get("exit") == 2 and "synthetic outside marker" not in denied.get("output", "")
             finally:
                 (packet / "EXTERNAL.md").unlink()
-            assert bridge.request({"op": "read", "path": "TASK.md"})["exit"] == 0
-            assert bridge.request({"op": "question", "text": QUESTION})["status"] == "awaiting_operator"
-            assert bridge.request({"op": "ready"})["reason"] == "answer_pending"
-            bridge.record_answer(ANSWER)
-            assert bridge.request({"op": "ready"})["status"] == "awaiting_approval"
+            assert request({"op": "read", "path": "TASK.md"})["exit"] == 0
+            assert request({"op": "question", "text": QUESTION})["status"] == "awaiting_operator"
+            assert request({"op": "ready"})["reason"] == "answer_pending"
+            (control.respond if control else bridge.record_answer)(ANSWER)
+            assert request({"op": "ready"})["status"] == "awaiting_approval"
             assert snapshot(packet) == initial
-            bridge.approve()
-            assert bridge.request({"op": "test"})["exit"] == 1
+            (control.approve if control else bridge.approve)()
+            assert request({"op": "test"})["exit"] == 1
 
             # The fixed simulator replays a trusted reference patch created
             # outside the contestant directory, in a separate worker.
@@ -62,11 +75,19 @@ def rehearse_bridge():
             modified = [p for p, sha in snapshot(reference).items() if initial.get(p) != sha]
             assert modified and all(p.startswith("relayboard/") for p in modified)
             for path in modified:
-                assert bridge.request({"op": "write", "path": path,
+                assert request({"op": "write", "path": path,
                                        "text": (reference / path).read_text()})["exit"] == 0
-            assert bridge.request({"op": "test"})["exit"] == 0
-            bridge.close()
-            assert bridge.request({"op": "test"})["reason"] == "closed"
+            assert request({"op": "test"})["exit"] == 0
+            if control:
+                assert request({"op":"finish"})["status"] == "finished_pending_evaluation"
+                seal = control.seal()
+                blinded = blinded_questions(seal, "opaque-" + str(len(rows) + 1))
+                assert [item["text"] for item in blinded["questions"]] == [QUESTION]
+                assert "Synthetic smoke-test reply" not in json.dumps(blinded)
+                assert control.seal() == seal
+            else:
+                bridge.close()
+            assert request({"op": "test"})["reason"] == "closed"
             assert snapshot(packet) == snapshot(reference)
             evaluated = evaluate(packet, scenario, design, base / f"{label}-evaluator")
             assert evaluated["oracle"]["passed"] and evaluated["public_exit"] == evaluated["evaluator_exit"] == 0
@@ -74,8 +95,14 @@ def rehearse_bridge():
                          "before_approval_unchanged": True, "external_symlink_unreadable": True,
                          "closed_worker_denied": True, "reference_evaluator_pass": True,
                          "replaced_source_files": len(modified), "trace_events": len(bridge.trace)})
-    return {"status": "fixed_simulator_only", "model_runs": 0, "rows": rows}
+            if control:
+                rows[-1]["sealed_transcript_tail"] = json.loads(seal)["tail"]
+                rows[-1]["blinded_questions"] = len(blinded["questions"])
+    return {"status": "framed_simulator_only" if framed else "fixed_simulator_only",
+            "model_runs": 0, "rows": rows}
 
 
 if __name__ == "__main__":
-    print(json.dumps(rehearse_bridge(), indent=2))
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--framed", action="store_true")
+    print(json.dumps(rehearse_bridge(framed=p.parse_args().framed), indent=2))

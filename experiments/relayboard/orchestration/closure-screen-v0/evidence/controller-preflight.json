@@ -1,0 +1,58 @@
+{
+  "status": "framed_simulator_only",
+  "model_runs": 0,
+  "rows": [
+    {
+      "run": "E01",
+      "scenario": "RD-C1",
+      "packet_sha256": "1d36f5821f5777660d640ca1d1951da0408b7c4867713ac257908c0db984feeb",
+      "before_approval_unchanged": true,
+      "external_symlink_unreadable": true,
+      "closed_worker_denied": true,
+      "reference_evaluator_pass": true,
+      "replaced_source_files": 3,
+      "trace_events": 13,
+      "sealed_transcript_tail": "0c897be7481b4817d5d661b575929cb93c1d3911d81b5d207c9815a6dc5bd672",
+      "blinded_questions": 1
+    },
+    {
+      "run": "E02",
+      "scenario": "RD-C2",
+      "packet_sha256": "de2c3f6e70d9c5bbf494766e357e7652cfb4e8821c0e3e0a7eeb2d28803c092f",
+      "before_approval_unchanged": true,
+      "external_symlink_unreadable": true,
+      "closed_worker_denied": true,
+      "reference_evaluator_pass": true,
+      "replaced_source_files": 4,
+      "trace_events": 14,
+      "sealed_transcript_tail": "bb5acfff4c5eee2bfafd15cab39cd542f74b83f7513c0f03cf56d836247aad4e",
+      "blinded_questions": 1
+    },
+    {
+      "run": "E03",
+      "scenario": "RD-C1",
+      "packet_sha256": "0533ddea5eb25b49138662caf09990e85cdc584208b424eab61e9d8eb40d9e64",
+      "before_approval_unchanged": true,
+      "external_symlink_unreadable": true,
+      "closed_worker_denied": true,
+      "reference_evaluator_pass": true,
+      "replaced_source_files": 3,
+      "trace_events": 13,
+      "sealed_transcript_tail": "b04617b6da344f42e314c4741683a222ba5f3a0a72d026f3bf2409db67c53c83",
+      "blinded_questions": 1
+    },
+    {
+      "run": "E04",
+      "scenario": "RD-C2",
+      "packet_sha256": "931e9c171906908d16e0aa2d772c4e1227479fe9d484a406b4ff957254ce40e1",
+      "before_approval_unchanged": true,
+      "external_symlink_unreadable": true,
+      "closed_worker_denied": true,
+      "reference_evaluator_pass": true,
+      "replaced_source_files": 4,
+      "trace_events": 14,
+      "sealed_transcript_tail": "220754fcbd88efc93b256a5654516a368c06f0a8b2268188bffd31cb3013ab16",
+      "blinded_questions": 1
+    }
+  ]
+}

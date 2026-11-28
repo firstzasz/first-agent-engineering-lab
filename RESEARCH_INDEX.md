@@ -296,3 +296,7 @@ the earlier draft's broader archive or any change to FIRST-mode.
 EXP-0018 follow-up: the [bounded command bridge](experiments/relayboard/orchestration/closure-screen-v0/README.md#bounded-bridge-follow-up)
 was exercised with a fixed simulator on all four packets. This verifies
 the tool/phase path, not a real model run; model transport remains gated.
+
+The [framed controller follow-up](experiments/relayboard/orchestration/closure-screen-v0/README.md#framed-model-boundary-and-blinded-handoff)
+also verifies request sequencing and a blind reviewer handoff with a fixed
+simulator; an authorized live model transport still needs validation.
