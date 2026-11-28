@@ -1,0 +1,9 @@
+{
+  "schema": "first-lab-heldout-v0",
+  "status": "prepared_only",
+  "candidate_model_runs": 0,
+  "baseline_expected_failure_observed": true,
+  "reference_checks_passed": 7,
+  "opposite_behaviors_rejected": 4,
+  "commitment_sha256": "b3a2192b6ed21c084a07790957903f3973808456972d79cf775fd9be59d91659"
+}

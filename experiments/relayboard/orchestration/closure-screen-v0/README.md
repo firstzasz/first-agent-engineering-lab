@@ -176,3 +176,32 @@ evaluator imports candidate code in the test process: namespace isolation
 limits host access but is not a guarantee that actively adversarial candidate
 code cannot interfere with the oracle. Do not treat these receipts as a
 security guarantee or evidence of a live model result.
+
+## Separate held-out preparation
+
+A different synthetic product task has been calibrated and frozen privately.
+The [preparation record](evidence/held-out-commitment.json) records a red
+starter, seven passing reference checks, and four opposite behaviors that
+pass the ordinary public check but fail their intended private check. No
+contestant model or independent reviewer was involved. Keep the new prompt,
+fixture, rubric, answers and private test identities off public branches
+and out of model-accessible context. This is not part of the frozen C1/C2
+screen and does not change its gate.
+
+The commitment is SHA-256 over the ASCII domain `first-lab-heldout-v0`, one
+zero byte, a privately retained 32-byte random nonce, and the exact UTF-8
+manifest bytes. The private manifest binds the deterministic candidate ZIP,
+coordinator source, rubric, oracle and calibration. Publish only the
+commitment, not the nonce, manifest or private source, until retirement.
+On retirement, revealing these inputs lets a verifier check the commitment
+against this history. This is not a time-stamping or independent
+authenticity service; it commits only the bytes that were retained.
+
+Consider the task only after a legitimate advance from the current screen
+and a separately frozen protocol. Before any live run, verify an approved
+transport with an isolated throwaway fixture, match provider/model/settings
+and budgets between arms, start a clean context per cell, and keep the
+reviewer's coding locked before unblinding. The evaluator must observe
+candidate behavior from outside its interpreter before treating output
+as authoritative for untrusted submissions. If held-out contents reach a
+candidate early, retire that task; don't silently relabel it as unseen.
