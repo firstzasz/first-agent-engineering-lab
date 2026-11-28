@@ -7,13 +7,16 @@ tools, credentials, inherited channels or an unconfined fallback.
 import argparse
 import json
 import os
+import selectors
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 def run(work: Path, command: list[str], *, writable: bool = False,
-        timeout: int = 60) -> subprocess.CompletedProcess:
+        timeout: int = 60, max_capture: int | None = None) -> subprocess.CompletedProcess:
     if not work.is_absolute() or not work.is_dir() or work.is_symlink():
         raise ValueError("Expected an absolute real packet directory")
     if not command:
@@ -28,8 +31,52 @@ def run(work: Path, command: list[str], *, writable: bool = False,
             argv.extend(["--ro-bind", path, path])
     argv.extend(["--bind" if writable else "--ro-bind", str(work), "/packet",
                  "--chdir", "/packet", "--", *command])
+    if max_capture is not None:
+        return bounded_process(argv, timeout, max_capture)
     return subprocess.run(argv, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                           timeout=timeout, check=False)
+
+
+class CaptureLimit(RuntimeError):
+    """The worker exceeded the maximum combined bytes from stdout and stderr."""
+
+
+def bounded_process(argv: list[str], timeout: int, max_capture: int) -> subprocess.CompletedProcess:
+    if type(max_capture) is not int or max_capture <= 0:
+        raise ValueError("Expected a positive capture limit")
+    stop_at = time.monotonic() + timeout
+    with subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, start_new_session=True) as proc:
+        buffers = {proc.stdout: bytearray(), proc.stderr: bytearray()}
+        captured = 0
+        try:
+            with selectors.DefaultSelector() as sel:
+                for stream in buffers:
+                    sel.register(stream, selectors.EVENT_READ)
+                while sel.get_map():
+                    remaining = stop_at - time.monotonic()
+                    if remaining <= 0:
+                        raise subprocess.TimeoutExpired(argv, timeout)
+                    for key, _ in sel.select(remaining):
+                        chunk = os.read(key.fd, min(8192, max_capture - captured + 1))
+                        if not chunk:
+                            sel.unregister(key.fileobj)
+                            continue
+                        captured += len(chunk)
+                        if captured > max_capture:
+                            raise CaptureLimit("Worker output exceeded capture limit")
+                        buffers[key.fileobj].extend(chunk)
+            code = proc.wait(timeout=max(0, stop_at - time.monotonic()))
+        except BaseException:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.wait()
+            raise
+        return subprocess.CompletedProcess(
+            argv, code, buffers[proc.stdout].decode("utf-8", "replace"),
+            buffers[proc.stderr].decode("utf-8", "replace"))
 
 PROBE = """
 import json, os, pathlib, sys
