@@ -322,3 +322,5 @@ No provider call or real model outcome is included.
 
 - [Report and adoption decision](docs/experiments/DOT_HOST_METHOD_STUDIES_2026-11-29.md) and [machine-readable outcomes](docs/experiments/DOT_HOST_METHOD_RESULTS_2026-11-29.json): compact four-arm pilot, v0/v0.1 compatibility pilot, and daily-work comparison.
 - Keep FIRST-mode v0. The [v0.1 compatibility gate](docs/approaches/FIRST_MODE_V0_1_COMPATIBILITY_CANDIDATE.md) remains a candidate; the studies establish no universal winner or reliable regression reduction. The Dot-host studies are separate from EXP-0018 and issue #40's provider-scored program.
+
+- [Synthetic Presale transition-probe follow-up](docs/experiments/FIRST_PRESALE_TRANSITION_PROBE_2026-11-29.md): four fresh runs tied at 3/4; the generic probe did not catch the shared return-reason eligibility gap. No method promotion.
