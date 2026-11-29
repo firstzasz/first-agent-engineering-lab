@@ -324,3 +324,5 @@ No provider call or real model outcome is included.
 - Keep FIRST-mode v0. The [v0.1 compatibility gate](docs/approaches/FIRST_MODE_V0_1_COMPATIBILITY_CANDIDATE.md) remains a candidate; the studies establish no universal winner or reliable regression reduction. The Dot-host studies are separate from EXP-0018 and issue #40's provider-scored program.
 
 - [Synthetic Presale transition-probe follow-up](docs/experiments/FIRST_PRESALE_TRANSITION_PROBE_2026-11-29.md): four fresh runs tied at 3/4; the generic probe did not catch the shared return-reason eligibility gap. No method promotion.
+
+- [Multi-line refund transfer trial](docs/experiments/FIRST_REFUND_TRANSFER_2026-11-30.md): both variants passed all six groups in both runs after asking one operator question. No method promotion.
