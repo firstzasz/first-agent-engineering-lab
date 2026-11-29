@@ -317,3 +317,8 @@ materials are withheld and no transfer was tested.
 The [offline free-transport calibration](experiments/relayboard/orchestration/closure-screen-v0/README.md#offline-free-transport-calibration)
 validates one synthetic read and exact readback through the framed controller.
 No provider call or real model outcome is included.
+
+## 2026-11-29 — Dot-host method studies (exploratory)
+
+- [Report and adoption decision](docs/experiments/DOT_HOST_METHOD_STUDIES_2026-11-29.md) and [machine-readable outcomes](docs/experiments/DOT_HOST_METHOD_RESULTS_2026-11-29.json): compact four-arm pilot, v0/v0.1 compatibility pilot, and daily-work comparison.
+- Keep FIRST-mode v0. The [v0.1 compatibility gate](docs/approaches/FIRST_MODE_V0_1_COMPATIBILITY_CANDIDATE.md) remains a candidate; the studies establish no universal winner or reliable regression reduction. The Dot-host studies are separate from EXP-0018 and issue #40's provider-scored program.

@@ -1,0 +1,390 @@
+{
+  "date": "2026-11-29",
+  "decision": {
+    "keep_reference_method": "FIRST-mode v0",
+    "next_hypothesis": "On meaningful state changes, test repeated action, unchanged input, and substitute actor separately; verify no unrequested side effects. Not yet a tested process improvement.",
+    "promote_v0_1": false
+  },
+  "schema_version": 1,
+  "scope": {
+    "external_provider_api_used": false,
+    "independent_serving_identity_attested": false,
+    "isolated_fresh_contexts": true,
+    "issue_40_provider_scored": false,
+    "model_requested": "gpt-6.2-sol",
+    "os_isolation_between_candidates_attested": false,
+    "production_or_live_business_data_used": false,
+    "reasoning_requested": "high"
+  },
+  "studies": {
+    "compact_four_arm_pilot": {
+      "input_record_sha256": "23ba0be02a65d6d3bd489826497dc520f0667b96ae2cc68e33330ea38517e57f",
+      "public_test_notes": "The Neutral bug cell was not started due to host thread capacity. A missing cell is not a method failure.",
+      "runs": {
+        "f-bug": {
+          "arm": "first-v0",
+          "disposition": "COMPLETED",
+          "full_acceptance": true,
+          "groups": {
+            "edges": true,
+            "exclusions": true,
+            "randomized": true,
+            "split_prices": true
+          },
+          "public_tests_pass": true,
+          "task": "bug"
+        },
+        "f-feature": {
+          "arm": "first-v0",
+          "disposition": "COMPLETED",
+          "full_acceptance": false,
+          "groups": {
+            "compatibility": false,
+            "intake": true,
+            "manual": true,
+            "mixed_sequences": false,
+            "ordinary": true,
+            "pending": true,
+            "release": true
+          },
+          "public_tests_pass": true,
+          "task": "feature"
+        },
+        "m-bug": {
+          "arm": "matt-compact",
+          "disposition": "COMPLETED",
+          "full_acceptance": true,
+          "groups": {
+            "edges": true,
+            "exclusions": true,
+            "randomized": true,
+            "split_prices": true
+          },
+          "public_tests_pass": true,
+          "task": "bug"
+        },
+        "m-feature": {
+          "arm": "matt-compact",
+          "disposition": "COMPLETED",
+          "full_acceptance": false,
+          "groups": {
+            "compatibility": false,
+            "intake": true,
+            "manual": true,
+            "mixed_sequences": false,
+            "ordinary": true,
+            "pending": true,
+            "release": true
+          },
+          "public_tests_pass": true,
+          "task": "feature"
+        },
+        "n-bug": {
+          "arm": "neutral",
+          "disposition": "NO_ATTEMPT_HOST_CAPACITY",
+          "task": "bug"
+        },
+        "n-feature": {
+          "arm": "neutral",
+          "disposition": "COMPLETED",
+          "full_acceptance": true,
+          "groups": {
+            "compatibility": true,
+            "intake": true,
+            "manual": true,
+            "mixed_sequences": true,
+            "ordinary": true,
+            "pending": true,
+            "release": true
+          },
+          "public_tests_pass": true,
+          "task": "feature"
+        },
+        "p-bug": {
+          "arm": "pstack-compact",
+          "disposition": "COMPLETED",
+          "full_acceptance": true,
+          "groups": {
+            "edges": true,
+            "exclusions": true,
+            "randomized": true,
+            "split_prices": true
+          },
+          "public_tests_pass": true,
+          "task": "bug"
+        },
+        "p-feature": {
+          "arm": "pstack-compact",
+          "disposition": "COMPLETED",
+          "full_acceptance": false,
+          "groups": {
+            "compatibility": false,
+            "intake": true,
+            "manual": true,
+            "mixed_sequences": false,
+            "ordinary": true,
+            "pending": true,
+            "release": true
+          },
+          "public_tests_pass": true,
+          "task": "feature"
+        }
+      }
+    },
+    "compatibility_ab_pilot": {
+      "frozen_manifest_sha256": "7ba1b7faad8afee62832d025f2df298d0b1715fdc6b34ebcf434f1c8b136ed2c",
+      "input_record_sha256": "d08523adf8d1999f7c0ce7cbeab44807eed986219be46b34c6548b552329a932",
+      "runs": {
+        "b2": {
+          "arm": "v0",
+          "full_acceptance": true,
+          "groups": {
+            "boundary": true,
+            "compatibility": true,
+            "new": true
+          },
+          "public_tests_pass": true,
+          "task": "notice"
+        },
+        "h4": {
+          "arm": "v0",
+          "full_acceptance": true,
+          "groups": {
+            "boundary": true,
+            "compatibility": true,
+            "new": true
+          },
+          "public_tests_pass": true,
+          "task": "stock"
+        },
+        "j6": {
+          "arm": "v0",
+          "full_acceptance": true,
+          "groups": {
+            "compatibility": true,
+            "new": true
+          },
+          "public_tests_pass": true,
+          "task": "label"
+        },
+        "m8": {
+          "arm": "v0.1",
+          "full_acceptance": true,
+          "groups": {
+            "boundary": true,
+            "compatibility": true,
+            "new": true
+          },
+          "public_tests_pass": true,
+          "task": "notice"
+        },
+        "p1": {
+          "arm": "v0.1",
+          "full_acceptance": true,
+          "groups": {
+            "compatibility": true,
+            "new": true
+          },
+          "public_tests_pass": true,
+          "task": "label"
+        },
+        "r7": {
+          "arm": "v0.1",
+          "full_acceptance": true,
+          "groups": {
+            "boundary": true,
+            "compatibility": true,
+            "new": true
+          },
+          "public_tests_pass": true,
+          "task": "stock"
+        }
+      }
+    },
+    "daily_work_sequential_extension": {
+      "design": "v0/v0.1 first; Matt/pstack compact added later on identical starters, evaluator and oracle. Not a simultaneous randomized four-arm comparison.",
+      "frozen_manifest_sha256": [
+        "6a8196a9a36b4dbd70a98fb8fd2a64af1b34a25526dfa9d82286df86d77ceb37",
+        "6b180ac5781be8057eb96defcc77a527466afc262c714bba2a61052238c4ce7a"
+      ],
+      "input_record_sha256": [
+        "5281142621a5b21a96ba17e8788620c01c96eafaa5f0324b739d67a28a446de5",
+        "b9034e7dfc3aa7d5f57d8ce049d932c73f502476daa4d39f686c968b0cb33d8f"
+      ],
+      "runs": {
+        "a7": {
+          "arm": "matt",
+          "full_acceptance": true,
+          "groups": {
+            "ineligible_no_side_effects": true,
+            "legacy_workflow": true,
+            "new_move_repeat_and_displays": true,
+            "preview_no_side_effects": true
+          },
+          "public_tests_pass": true,
+          "repetition": 1,
+          "task": "calendar"
+        },
+        "f6": {
+          "arm": "pstack",
+          "full_acceptance": false,
+          "groups": {
+            "ineligible_no_side_effects": true,
+            "legacy_workflow": true,
+            "new_cross_module": false,
+            "stale_review_and_history": true
+          },
+          "posthoc_other_staff_accepted": false,
+          "posthoc_same_files_accepted": true,
+          "public_tests_pass": true,
+          "repetition": 1,
+          "task": "presale"
+        },
+        "g3": {
+          "arm": "v0.1",
+          "full_acceptance": false,
+          "groups": {
+            "ineligible_no_side_effects": false,
+            "legacy_workflow": true,
+            "new_cross_module": true,
+            "stale_review_and_history": true
+          },
+          "posthoc_other_staff_accepted": true,
+          "posthoc_same_files_accepted": true,
+          "public_tests_pass": true,
+          "repetition": 1,
+          "task": "presale"
+        },
+        "j3": {
+          "arm": "matt",
+          "full_acceptance": false,
+          "groups": {
+            "ineligible_no_side_effects": true,
+            "legacy_workflow": true,
+            "new_cross_module": false,
+            "stale_review_and_history": true
+          },
+          "posthoc_other_staff_accepted": false,
+          "posthoc_same_files_accepted": true,
+          "public_tests_pass": true,
+          "repetition": 1,
+          "task": "presale"
+        },
+        "k9": {
+          "arm": "v0",
+          "full_acceptance": false,
+          "groups": {
+            "ineligible_no_side_effects": true,
+            "legacy_workflow": true,
+            "new_cross_module": false,
+            "stale_review_and_history": true
+          },
+          "posthoc_other_staff_accepted": false,
+          "posthoc_same_files_accepted": true,
+          "public_tests_pass": true,
+          "repetition": 1,
+          "task": "presale"
+        },
+        "p5": {
+          "arm": "v0",
+          "full_acceptance": true,
+          "groups": {
+            "ineligible_no_side_effects": true,
+            "legacy_workflow": true,
+            "new_move_repeat_and_displays": true,
+            "preview_no_side_effects": true
+          },
+          "public_tests_pass": true,
+          "repetition": 1,
+          "task": "calendar"
+        },
+        "s6": {
+          "arm": "v0",
+          "full_acceptance": false,
+          "groups": {
+            "ineligible_no_side_effects": false,
+            "legacy_workflow": true,
+            "new_cross_module": true,
+            "stale_review_and_history": true
+          },
+          "posthoc_other_staff_accepted": true,
+          "posthoc_same_files_accepted": true,
+          "public_tests_pass": true,
+          "repetition": 2,
+          "task": "presale"
+        },
+        "t9": {
+          "arm": "matt",
+          "full_acceptance": false,
+          "groups": {
+            "ineligible_no_side_effects": false,
+            "legacy_workflow": true,
+            "new_cross_module": true,
+            "stale_review_and_history": true
+          },
+          "posthoc_other_staff_accepted": true,
+          "posthoc_same_files_accepted": true,
+          "public_tests_pass": true,
+          "repetition": 2,
+          "task": "presale"
+        },
+        "u4": {
+          "arm": "v0.1",
+          "full_acceptance": false,
+          "groups": {
+            "ineligible_no_side_effects": false,
+            "legacy_workflow": true,
+            "new_cross_module": true,
+            "stale_review_and_history": true
+          },
+          "posthoc_other_staff_accepted": true,
+          "posthoc_same_files_accepted": true,
+          "public_tests_pass": true,
+          "repetition": 2,
+          "task": "presale"
+        },
+        "w2": {
+          "arm": "pstack",
+          "full_acceptance": false,
+          "groups": {
+            "ineligible_no_side_effects": true,
+            "legacy_workflow": true,
+            "new_cross_module": false,
+            "stale_review_and_history": true
+          },
+          "posthoc_other_staff_accepted": false,
+          "posthoc_same_files_accepted": true,
+          "public_tests_pass": true,
+          "repetition": 2,
+          "task": "presale"
+        },
+        "x2": {
+          "arm": "v0.1",
+          "full_acceptance": true,
+          "groups": {
+            "ineligible_no_side_effects": true,
+            "legacy_workflow": true,
+            "new_move_repeat_and_displays": true,
+            "preview_no_side_effects": true
+          },
+          "public_tests_pass": true,
+          "repetition": 1,
+          "task": "calendar"
+        },
+        "z4": {
+          "arm": "pstack",
+          "full_acceptance": true,
+          "groups": {
+            "ineligible_no_side_effects": true,
+            "legacy_workflow": true,
+            "new_move_repeat_and_displays": true,
+            "preview_no_side_effects": true
+          },
+          "public_tests_pass": true,
+          "repetition": 1,
+          "task": "calendar"
+        }
+      }
+    }
+  }
+}
